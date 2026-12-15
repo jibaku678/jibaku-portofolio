@@ -7,6 +7,7 @@ import { MapPin, ShieldCheck, ExternalLink, X, CheckCircle2, Maximize2, Minimize
 export default function About() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isStrModalOpen, setIsStrModalOpen] = useState(false)
+  const [pdfViewer, setPdfViewer] = useState<{ title: string; subtitle: string; url: string } | null>(null)
   const [isFullScreen, setIsFullScreen] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
@@ -267,7 +268,7 @@ export default function About() {
               </div>
             </motion.div>
 
-            {/* STR Tenaga Sanitasi Lingkungan Card */}
+            {/* STR Tenaga Sanitasi Lingkungan Level 6 Card */}
             <motion.div 
               whileHover={{ scale: 1.01 }}
               transition={{ duration: 0.2 }}
@@ -282,13 +283,13 @@ export default function About() {
                   </div>
                   <div className="space-y-1">
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-[#0284C7] dark:text-[#38BDF8] font-mono text-[10px] font-bold tracking-widest uppercase border border-sky-500/30">
-                      Active Registration • STR
+                      Active Registration • Konsil Kesehatan Indonesia
                     </span>
                     <h3 className="text-sm sm:text-lg font-black text-[#1E293B] dark:text-[#F8FAFC] uppercase tracking-tight leading-snug">
-                      STR Tenaga Sanitasi Lingkungan
+                      STR Tenaga Sanitasi Lingkungan Level 6
                     </h3>
                     <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed font-medium">
-                      Active registration certificate (Surat Tanda Registrasi) as an Environmental Health Practitioner (Sanitarian).
+                      Official Registration Certificate (Surat Tanda Registrasi) for Level 6 Environmental Health Practitioner issued by Konsil Kesehatan Indonesia (KKI).
                     </p>
                   </div>
                 </div>
@@ -389,7 +390,7 @@ export default function About() {
         )}
       </AnimatePresence>
 
-      {/* Lightbox Modal Popup - STR Tenaga Sanitasi Lingkungan */}
+      {/* Lightbox Modal Popup - STR Tenaga Sanitasi Lingkungan Level 6 */}
       <AnimatePresence>
         {isStrModalOpen && (
           <motion.div
@@ -412,7 +413,7 @@ export default function About() {
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" />
                   <h4 className="font-bold text-[#1E293B] dark:text-[#F8FAFC] text-[11px] sm:text-sm uppercase tracking-wider truncate max-w-[220px] sm:max-w-none">
-                    STR Tenaga Sanitasi Lingkungan
+                    STR Tenaga Sanitasi Lingkungan Level 6 — Konsil Kesehatan Indonesia
                   </h4>
                 </div>
                 
@@ -438,25 +439,130 @@ export default function About() {
               <div className={`my-4 relative flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-xl p-2 border border-slate-200 dark:border-slate-800 overflow-hidden flex-1 ${isFullScreen ? 'h-full' : ''}`}>
                 <img
                   src="/STR_JIBAKU_1.png"
-                  alt="STR Tenaga Sanitasi Lingkungan Preview"
+                  alt="STR Tenaga Sanitasi Lingkungan Level 6 Preview"
                   className={`object-contain rounded-lg shadow-md select-none pointer-events-none transition-all ${
                     isFullScreen ? 'max-h-[85vh] w-auto' : 'max-h-[65vh]'
                   }`}
                 />
+
+                {/* Watermark Overlay */}
+                <div className="absolute inset-0 flex flex-col justify-between p-6 pointer-events-none select-none opacity-25">
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>JIBAKUDIN NUR</span>
+                    <span>FOR RECRUITMENT ONLY</span>
+                  </div>
+                  <div className="text-center transform -rotate-6">
+                    <span className="text-sm sm:text-lg font-black tracking-widest text-slate-900 dark:text-white uppercase">
+                      VERIFIED STR TSL LEVEL 6 • JIBAKUDIN NUR
+                    </span>
+                  </div>
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>FOR RECRUITMENT ONLY</span>
+                    <span>KONSIL KESEHATAN INDONESIA</span>
+                  </div>
+                </div>
               </div>
 
               <div className="flex items-center justify-between pt-2 shrink-0">
                 <span className="text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono">
-                  Status: Official STR Preview
+                  Issuer: Konsil Kesehatan Indonesia (KKI)
                 </span>
-                <a
-                  href="/STR_JIBAKU.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsStrModalOpen(false)
+                    setIsFullScreen(false)
+                    setPdfViewer({
+                      title: 'STR Tenaga Sanitasi Lingkungan Level 6 — Full PDF',
+                      subtitle: 'Issuer: Konsil Kesehatan Indonesia (KKI)',
+                      url: '/STR_JIBAKU.pdf',
+                    })
+                  }}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm cursor-pointer"
                 >
                   Open Full PDF <FileText className="w-4 h-4" />
-                </a>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Watermarked PDF Viewer Modal */}
+      <AnimatePresence>
+        {pdfViewer && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md"
+            onClick={() => { setPdfViewer(null); setIsFullScreen(false); }}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className={`relative bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-6 shadow-2xl transition-all duration-300 flex flex-col ${
+                isFullScreen ? 'w-screen h-screen max-w-none max-h-none rounded-none p-4' : 'max-w-5xl w-full h-[85vh]'
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FileText className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0" />
+                  <h4 className="font-bold text-[#1E293B] dark:text-[#F8FAFC] text-[11px] sm:text-sm uppercase tracking-wider truncate">
+                    {pdfViewer.title}
+                  </h4>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsFullScreen(!isFullScreen)}
+                    className="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#334155] dark:text-[#E2E8F0] hover:text-[#0284C7] transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold"
+                  >
+                    {isFullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                    <span className="hidden sm:inline">{isFullScreen ? 'Normal' : 'Fullscreen'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => { setPdfViewer(null); setIsFullScreen(false); }}
+                    className="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-[#1E293B] dark:hover:text-white transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="my-3 relative flex-1 bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+                <iframe
+                  src={`${pdfViewer.url}#toolbar=0&navpanes=0`}
+                  title={pdfViewer.title}
+                  className="w-full h-full border-0"
+                />
+
+                {/* Web Watermark Overlay */}
+                <div className="absolute inset-0 flex flex-col justify-between p-6 pointer-events-none select-none opacity-25">
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>JIBAKUDIN NUR</span>
+                    <span>FOR RECRUITMENT ONLY</span>
+                  </div>
+                  <div className="text-center transform -rotate-6">
+                    <span className="text-sm sm:text-lg font-black tracking-widest text-slate-900 dark:text-white uppercase">
+                      VERIFIED STR TSL LEVEL 6 • JIBAKUDIN NUR
+                    </span>
+                  </div>
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>FOR RECRUITMENT ONLY</span>
+                    <span>KONSIL KESEHATAN INDONESIA</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-1 text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono shrink-0">
+                <span>{pdfViewer.subtitle}</span>
+                <span>Web Watermarked PDF Viewer</span>
               </div>
             </motion.div>
           </motion.div>

@@ -7,6 +7,7 @@ import { Globe, FileText, X, ExternalLink, CheckCircle2, Maximize2, Minimize2 } 
 export default function Skills() {
   const [isCteflModalOpen, setIsCteflModalOpen] = useState(false)
   const [isToeflPbtModalOpen, setIsToeflPbtModalOpen] = useState(false)
+  const [pdfViewer, setPdfViewer] = useState<{ title: string; subtitle: string; watermarkLabel: string; url: string } | null>(null)
   const [isFullScreen, setIsFullScreen] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
@@ -388,20 +389,45 @@ export default function Skills() {
                     isFullScreen ? 'max-h-[85vh] w-auto' : 'max-h-[65vh]'
                   }`}
                 />
+
+                {/* Watermark Overlay */}
+                <div className="absolute inset-0 flex flex-col justify-between p-6 pointer-events-none select-none opacity-25">
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>JIBAKUDIN NUR</span>
+                    <span>FOR RECRUITMENT ONLY</span>
+                  </div>
+                  <div className="text-center transform -rotate-6">
+                    <span className="text-sm sm:text-lg font-black tracking-widest text-slate-900 dark:text-white uppercase">
+                      VERIFIED CREDENTIAL • JIBAKUDIN NUR
+                    </span>
+                  </div>
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>FOR RECRUITMENT ONLY</span>
+                    <span>CTEFL CERTIFICATE</span>
+                  </div>
+                </div>
               </div>
 
               <div className="flex items-center justify-between pt-2 shrink-0">
                 <span className="text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono">
                   Status: Official Credential Preview
                 </span>
-                <a
-                  href="/Sertifikat_CTEFL.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsCteflModalOpen(false)
+                    setIsFullScreen(false)
+                    setPdfViewer({
+                      title: 'CTEFL English Proficiency Certificate — Full PDF',
+                      subtitle: 'Status: Official Credential PDF',
+                      watermarkLabel: 'CTEFL CERTIFICATE',
+                      url: '/Sertifikat_CTEFL.pdf',
+                    })
+                  }}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm cursor-pointer"
                 >
                   Open Full PDF <FileText className="w-4 h-4" />
-                </a>
+                </button>
               </div>
             </motion.div>
           </motion.div>
@@ -462,20 +488,126 @@ export default function Skills() {
                     isFullScreen ? 'max-h-[85vh] w-auto' : 'max-h-[65vh]'
                   }`}
                 />
+
+                {/* Watermark Overlay */}
+                <div className="absolute inset-0 flex flex-col justify-between p-6 pointer-events-none select-none opacity-25">
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>JIBAKUDIN NUR</span>
+                    <span>FOR RECRUITMENT ONLY</span>
+                  </div>
+                  <div className="text-center transform -rotate-6">
+                    <span className="text-sm sm:text-lg font-black tracking-widest text-slate-900 dark:text-white uppercase">
+                      VERIFIED CREDENTIAL • JIBAKUDIN NUR
+                    </span>
+                  </div>
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>FOR RECRUITMENT ONLY</span>
+                    <span>ENGLISHVIT TOEFL PBT</span>
+                  </div>
+                </div>
               </div>
 
               <div className="flex items-center justify-between pt-2 shrink-0 gap-2 flex-wrap">
                 <span className="text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono">
                   ID: EV/TO6/12/2026/156754286 • Valid Dec 2026 – Dec 2028
                 </span>
-                <a
-                  href="/TOEFL_PBT.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsToeflPbtModalOpen(false)
+                    setIsFullScreen(false)
+                    setPdfViewer({
+                      title: 'Online TOEFL Test 6 Certificate — Full PDF',
+                      subtitle: 'ID: EV/TO6/12/2026/156754286 • Valid Dec 2026 – Dec 2028',
+                      watermarkLabel: 'ENGLISHVIT TOEFL PBT',
+                      url: '/TOEFL_PBT.pdf',
+                    })
+                  }}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm cursor-pointer"
                 >
                   Open Full PDF <FileText className="w-4 h-4" />
-                </a>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Watermarked PDF Viewer Modal */}
+      <AnimatePresence>
+        {pdfViewer && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md"
+            onClick={() => { setPdfViewer(null); setIsFullScreen(false); }}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className={`relative bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-6 shadow-2xl transition-all duration-300 flex flex-col ${
+                isFullScreen ? 'w-screen h-screen max-w-none max-h-none rounded-none p-4' : 'max-w-5xl w-full h-[85vh]'
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700 shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FileText className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0" />
+                  <h4 className="font-bold text-[#1E293B] dark:text-[#F8FAFC] text-[11px] sm:text-sm uppercase tracking-wider truncate">
+                    {pdfViewer.title}
+                  </h4>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsFullScreen(!isFullScreen)}
+                    className="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#334155] dark:text-[#E2E8F0] hover:text-[#0284C7] transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold"
+                  >
+                    {isFullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                    <span className="hidden sm:inline">{isFullScreen ? 'Normal' : 'Fullscreen'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => { setPdfViewer(null); setIsFullScreen(false); }}
+                    className="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-[#1E293B] dark:hover:text-white transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="my-3 relative flex-1 bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+                <iframe
+                  src={`${pdfViewer.url}#toolbar=0&navpanes=0`}
+                  title={pdfViewer.title}
+                  className="w-full h-full border-0"
+                />
+
+                {/* Web Watermark Overlay */}
+                <div className="absolute inset-0 flex flex-col justify-between p-6 pointer-events-none select-none opacity-25">
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>JIBAKUDIN NUR</span>
+                    <span>FOR RECRUITMENT ONLY</span>
+                  </div>
+                  <div className="text-center transform -rotate-6">
+                    <span className="text-sm sm:text-lg font-black tracking-widest text-slate-900 dark:text-white uppercase">
+                      VERIFIED CREDENTIAL • JIBAKUDIN NUR
+                    </span>
+                  </div>
+                  <div className="flex justify-between w-full text-[10px] font-mono tracking-widest uppercase text-slate-900 dark:text-white font-bold">
+                    <span>FOR RECRUITMENT ONLY</span>
+                    <span>{pdfViewer.watermarkLabel}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-1 text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono shrink-0">
+                <span>{pdfViewer.subtitle}</span>
+                <span>Web Watermarked PDF Viewer</span>
               </div>
             </motion.div>
           </motion.div>

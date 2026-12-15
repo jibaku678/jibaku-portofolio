@@ -6,6 +6,7 @@ import { Globe, FileText, X, ExternalLink, CheckCircle2, Maximize2, Minimize2 } 
 
 export default function Skills() {
   const [isCteflModalOpen, setIsCteflModalOpen] = useState(false)
+  const [isToeflPbtModalOpen, setIsToeflPbtModalOpen] = useState(false)
   const [isFullScreen, setIsFullScreen] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
@@ -160,6 +161,7 @@ export default function Skills() {
         "Google Apps Script (GAS)", 
         "VS Code (Environment)", 
         "GitHub (Version Control)", 
+        "Flutter (Mobile App Development)",
         "Vercel (Intermediate Deployment)"
       ] 
     }
@@ -236,47 +238,99 @@ export default function Skills() {
             </div>
           </div>
 
-          {/* Language Proficiency & CTEFL Card Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="bg-white/95 dark:bg-[#1C2541]/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/60 rounded-2xl sm:rounded-3xl p-6 shadow-lg flex flex-col justify-between"
-          >
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-sky-500/10 text-[#0284C7] dark:text-[#38BDF8]">
-                  <Globe className="w-6 h-6" />
+          {/* Language Proficiency & Certificates Column */}
+          <div className="space-y-6">
+            {/* CTEFL Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.2 }}
+              className="bg-white/95 dark:bg-[#1C2541]/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/60 rounded-2xl sm:rounded-3xl p-6 shadow-lg flex flex-col justify-between"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-3 rounded-2xl bg-sky-500/10 text-[#0284C7] dark:text-[#38BDF8]">
+                    <Globe className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono text-[#0284C7] dark:text-[#38BDF8] uppercase tracking-widest font-bold">Language Proficiency</span>
+                    <h3 className="text-base font-bold text-[#1E293B] dark:text-[#F8FAFC] uppercase tracking-tight">English (Intermediate)</h3>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-[10px] font-mono text-[#0284C7] dark:text-[#38BDF8] uppercase tracking-widest font-bold">Language Proficiency</span>
-                  <h3 className="text-base font-bold text-[#1E293B] dark:text-[#F8FAFC] uppercase tracking-tight">English (Intermediate)</h3>
+
+                <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed font-medium">
+                  Equipped with formal certification validating working proficiency in English, suitable for professional documentation and cross-cultural technical communication.
+                </p>
+
+                <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1329] border border-slate-200 dark:border-slate-700/60 flex items-center justify-between">
+                  <div>
+                    <div className="text-[10px] font-mono text-[#64748B] dark:text-[#94A3B8] uppercase">CTEFL Score</div>
+                    <div className="text-sm font-bold text-[#16A34A] dark:text-[#4ADE80]">Score: 460 (Intermediate)</div>
+                  </div>
+                  <CheckCircle2 className="w-5 h-5 text-[#16A34A] dark:text-[#4ADE80]" />
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed font-medium">
-                Equipped with formal certification validating working proficiency in English, suitable for professional documentation and cross-cultural technical communication.
-              </p>
-
-              <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1329] border border-slate-200 dark:border-slate-700/60 flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] font-mono text-[#64748B] dark:text-[#94A3B8] uppercase">CTEFL Score</div>
-                  <div className="text-sm font-bold text-[#16A34A] dark:text-[#4ADE80]">Score: 460 (Intermediate)</div>
-                </div>
-                <CheckCircle2 className="w-5 h-5 text-[#16A34A] dark:text-[#4ADE80]" />
+              <div className="pt-6">
+                <button
+                  onClick={() => setIsCteflModalOpen(true)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                >
+                  View CTEFL Certificate <ExternalLink className="w-4 h-4" />
+                </button>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="pt-6">
-              <button
-                onClick={() => setIsCteflModalOpen(true)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
-              >
-                View CTEFL Certificate <ExternalLink className="w-4 h-4" />
-              </button>
-            </div>
-          </motion.div>
+            {/* Online TOEFL Test 6 (Englishvit) Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.3 }}
+              className="bg-white/95 dark:bg-[#1C2541]/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/60 rounded-2xl sm:rounded-3xl p-6 shadow-lg flex flex-col justify-between"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-3 rounded-2xl bg-emerald-500/10 text-[#16A34A] dark:text-[#4ADE80]">
+                    <Globe className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono text-[#16A34A] dark:text-[#4ADE80] uppercase tracking-widest font-bold">Englishvit • Dec 2026 – Dec 2028</span>
+                    <h3 className="text-base font-bold text-[#1E293B] dark:text-[#F8FAFC] uppercase tracking-tight">Online TOEFL Test 6</h3>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed font-medium">
+                  Issued by Englishvit (earned December 2026, valid through December 2028) to support English reading and comprehension readiness.
+                </p>
+
+                <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1329] border border-slate-200 dark:border-slate-700/60 space-y-1">
+                  <div className="text-[10px] font-mono text-[#64748B] dark:text-[#94A3B8] uppercase">Credential ID</div>
+                  <div className="text-xs font-bold text-[#1E293B] dark:text-[#E2E8F0] font-mono break-all">
+                    EV/TO6/12/2026/156754286
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6 space-y-2.5">
+                <button
+                  onClick={() => setIsToeflPbtModalOpen(true)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                >
+                  View TOEFL PBT Certificate <ExternalLink className="w-4 h-4" />
+                </button>
+                <a
+                  href="https://englishvit.com/certificate/status/EV-TO6-12-2026-156754286"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#334155] dark:text-[#E2E8F0] font-bold text-xs uppercase tracking-wider transition-all"
+                >
+                  Verify Credential <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
 
@@ -342,6 +396,80 @@ export default function Skills() {
                 </span>
                 <a
                   href="/Sertifikat_CTEFL.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"
+                >
+                  Open Full PDF <FileText className="w-4 h-4" />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Lightbox Modal for Online TOEFL Test 6 (Englishvit) */}
+      <AnimatePresence>
+        {isToeflPbtModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md"
+            onClick={() => setIsToeflPbtModalOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className={`relative bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-6 shadow-2xl transition-all duration-300 flex flex-col ${
+                isFullScreen ? 'w-screen h-screen max-w-none max-h-none rounded-none p-4' : 'max-w-4xl w-full'
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 dark:border-slate-700 shrink-0">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" />
+                  <h4 className="font-bold text-[#1E293B] dark:text-[#F8FAFC] text-[11px] sm:text-sm uppercase tracking-wider truncate max-w-[220px] sm:max-w-none">
+                    Online TOEFL Test 6 Certificate — Englishvit
+                  </h4>
+                </div>
+                
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setIsFullScreen(!isFullScreen)}
+                    className="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#334155] dark:text-[#E2E8F0] hover:text-[#0284C7] transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold"
+                    title={isFullScreen ? "Exit Fullscreen" : "Full Screen"}
+                  >
+                    {isFullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                    <span className="hidden sm:inline">{isFullScreen ? "Normal" : "Fullscreen"}</span>
+                  </button>
+
+                  <button
+                    onClick={() => { setIsToeflPbtModalOpen(false); setIsFullScreen(false); }}
+                    className="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-[#1E293B] dark:hover:text-white transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className={`my-4 relative flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-xl p-2 border border-slate-200 dark:border-slate-800 overflow-hidden flex-1 ${isFullScreen ? 'h-full' : ''}`}>
+                <img
+                  src="/TOEFL_PBT_1.png"
+                  alt="Online TOEFL Test 6 Certificate Preview"
+                  className={`object-contain rounded-lg shadow-md select-none pointer-events-none transition-all ${
+                    isFullScreen ? 'max-h-[85vh] w-auto' : 'max-h-[65vh]'
+                  }`}
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-2 shrink-0 gap-2 flex-wrap">
+                <span className="text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono">
+                  ID: EV/TO6/12/2026/156754286 • Valid Dec 2026 – Dec 2028
+                </span>
+                <a
+                  href="/TOEFL_PBT.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"

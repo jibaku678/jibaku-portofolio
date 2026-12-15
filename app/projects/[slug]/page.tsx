@@ -1,52 +1,16 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Check } from 'lucide-react'
-
-type Project = {
-  slug: string
-  category: string
-  title: string
-  role: string
-  period: string
-  context: string
-  approach: string[]
-  tools: string[]
-  result: string[]
-  lessons: string
-}
-
-const projectsData: Project[] = [
-  {
-    slug: 'sample-project',
-    category: 'Web Development',
-    title: 'Sample Project',
-    role: 'Full Stack Developer',
-    period: '2024',
-    context:
-      'This project focused on building a modern portfolio and product showcase experience that communicates value clearly while remaining easy to maintain.',
-    approach: [
-      'Mapped the product requirements into a clear user journey and content structure.',
-      'Built the interface around reusable components and a consistent design system.',
-      'Validated the implementation through focused polish and responsive testing.',
-    ],
-    tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
-    result: [
-      'Delivered a polished portfolio experience with cleaner presentation of work.',
-      'Improved maintainability by structuring content in a dedicated data model.',
-      'Created a consistent experience across desktop and mobile layouts.',
-    ],
-    lessons: 'Strong product storytelling and maintainable structure matter as much as the visual design itself.',
-  },
-]
+import { ArrowLeft, Check, ExternalLink } from 'lucide-react'
+import { projectsData } from '@/data/projects'
 
 export async function generateStaticParams() {
-  return projectsData.map((p: Project) => ({
-    slug: p.slug,
+  return projectsData.map((project) => ({
+    slug: project.slug,
   }))
 }
 
 export default function ProjectDetailPage({ params }: { params: { slug: string } }) {
-  const project = projectsData.find((p: Project) => p.slug === params.slug)
+  const project = projectsData.find((item) => item.slug === params.slug)
 
   if (!project) {
     notFound()
@@ -63,6 +27,7 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
           {project.title}
         </h1>
+        <p className="text-sm text-slate-600 dark:text-slate-300">{project.shortDescription}</p>
         <div className="flex flex-wrap gap-4 text-xs text-slate-500 pt-1">
           <span><strong>Role:</strong> {project.role}</span>
           <span>•</span>
@@ -75,6 +40,20 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
           <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Context & Challenge</h2>
           <p>{project.context}</p>
         </section>
+
+        {project.link ? (
+          <section className="flex justify-start">
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
+            >
+              View Project Source / Document
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </section>
+        ) : null}
 
         <section>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">Approach & Methodology</h2>

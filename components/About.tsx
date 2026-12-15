@@ -2,10 +2,11 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
-import { MapPin, ShieldCheck, ExternalLink, X, CheckCircle2, Maximize2, Minimize2 } from 'lucide-react'
+import { MapPin, ShieldCheck, ExternalLink, X, CheckCircle2, Maximize2, Minimize2, FileText } from 'lucide-react'
 
 export default function About() {
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isStrModalOpen, setIsStrModalOpen] = useState(false)
   const [isFullScreen, setIsFullScreen] = useState(false)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
@@ -229,7 +230,7 @@ export default function About() {
               </div>
             </div>
 
-            {/* Sertifikasi Card */}
+            {/* Sertifikasi Kompetensi Level 6 Card */}
             <motion.div 
               whileHover={{ scale: 1.01 }}
               transition={{ duration: 0.2 }}
@@ -266,11 +267,48 @@ export default function About() {
               </div>
             </motion.div>
 
+            {/* STR Tenaga Sanitasi Lingkungan Card */}
+            <motion.div 
+              whileHover={{ scale: 1.01 }}
+              transition={{ duration: 0.2 }}
+              className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-sky-500/10 via-emerald-500/5 to-white dark:from-sky-500/15 dark:via-slate-900 dark:to-[#1C2541] border-2 border-sky-500/40 dark:border-sky-500/40 p-5 sm:p-7 shadow-lg overflow-hidden group"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6 relative z-10">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#0284C7] text-white shrink-0 shadow-md group-hover:rotate-6 transition-transform">
+                    <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7" />
+                  </div>
+                  <div className="space-y-1">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/20 text-[#0284C7] dark:text-[#38BDF8] font-mono text-[10px] font-bold tracking-widest uppercase border border-sky-500/30">
+                      Active Registration • STR
+                    </span>
+                    <h3 className="text-sm sm:text-lg font-black text-[#1E293B] dark:text-[#F8FAFC] uppercase tracking-tight leading-snug">
+                      STR Tenaga Sanitasi Lingkungan
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed font-medium">
+                      Active registration certificate (Surat Tanda Registrasi) as an Environmental Health Practitioner (Sanitarian).
+                    </p>
+                  </div>
+                </div>
+
+                <div className="shrink-0 w-full sm:w-auto">
+                  <button
+                    onClick={() => setIsStrModalOpen(true)}
+                    className="flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer w-full sm:w-auto"
+                  >
+                    Preview STR <ExternalLink className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+
           </motion.div>
         </div>
       </div>
 
-      {/* Lightbox Modal Popup */}
+      {/* Lightbox Modal Popup - Sertifikat Kompetensi Level 6 */}
       <AnimatePresence>
         {isModalOpen && (
           <motion.div
@@ -345,6 +383,80 @@ export default function About() {
               <div className="flex items-center justify-between pt-2 text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono shrink-0">
                 <span>Status: Official Credential Preview</span>
                 <span>Secure Document Viewer</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Lightbox Modal Popup - STR Tenaga Sanitasi Lingkungan */}
+      <AnimatePresence>
+        {isStrModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md"
+            onClick={() => setIsStrModalOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className={`relative bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-6 shadow-2xl transition-all duration-300 flex flex-col ${
+                isFullScreen ? 'w-screen h-screen max-w-none max-h-none rounded-none p-4' : 'max-w-4xl w-full'
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 dark:border-slate-700 shrink-0">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" />
+                  <h4 className="font-bold text-[#1E293B] dark:text-[#F8FAFC] text-[11px] sm:text-sm uppercase tracking-wider truncate max-w-[220px] sm:max-w-none">
+                    STR Tenaga Sanitasi Lingkungan
+                  </h4>
+                </div>
+                
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setIsFullScreen(!isFullScreen)}
+                    className="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#334155] dark:text-[#E2E8F0] hover:text-[#0284C7] transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold"
+                    title={isFullScreen ? "Exit Fullscreen" : "Full Screen"}
+                  >
+                    {isFullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                    <span className="hidden sm:inline">{isFullScreen ? "Normal" : "Fullscreen"}</span>
+                  </button>
+
+                  <button
+                    onClick={() => { setIsStrModalOpen(false); setIsFullScreen(false); }}
+                    className="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-[#1E293B] dark:hover:text-white transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className={`my-4 relative flex items-center justify-center bg-slate-100 dark:bg-slate-950 rounded-xl p-2 border border-slate-200 dark:border-slate-800 overflow-hidden flex-1 ${isFullScreen ? 'h-full' : ''}`}>
+                <img
+                  src="/STR_JIBAKU_1.png"
+                  alt="STR Tenaga Sanitasi Lingkungan Preview"
+                  className={`object-contain rounded-lg shadow-md select-none pointer-events-none transition-all ${
+                    isFullScreen ? 'max-h-[85vh] w-auto' : 'max-h-[65vh]'
+                  }`}
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-2 shrink-0">
+                <span className="text-[10px] sm:text-[11px] text-[#64748B] dark:text-[#94A3B8] font-mono">
+                  Status: Official STR Preview
+                </span>
+                <a
+                  href="/STR_JIBAKU.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm"
+                >
+                  Open Full PDF <FileText className="w-4 h-4" />
+                </a>
               </div>
             </motion.div>
           </motion.div>
